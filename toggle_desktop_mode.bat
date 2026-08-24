@@ -11,16 +11,16 @@ if "%ERRORLEVEL%"=="0" (
     taskkill /F /IM zebar.exe >nul 2>&1
     echo [DONE] Switched back to normal Windows desktop!
 ) else (
-    echo [INFO] Starting GlazeWM and Zebar...
+    echo [INFO] Starting GlazeWM and Zebar in background...
     if exist %GLAZE_EXE% (
-        start "" %GLAZE_EXE%
+        start /B "" %GLAZE_EXE% >nul 2>&1
     ) else (
-        start "" glazewm
+        start /B "" glazewm >nul 2>&1
     )
     if exist %ZEBAR_EXE% (
-        start "" %ZEBAR_EXE%
+        start /B "" %ZEBAR_EXE% >nul 2>&1
     )
     echo [DONE] Tiling desktop mode activated!
 )
 
-timeout /t 2 >nul
+timeout /t 1 >nul
