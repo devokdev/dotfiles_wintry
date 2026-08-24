@@ -11,7 +11,7 @@ if "%ERRORLEVEL%"=="0" (
     taskkill /F /IM zebar.exe >nul 2>&1
     echo [DONE] Switched back to normal Windows desktop!
 ) else (
-    echo [INFO] Starting GlazeWM & Zebar...
+    echo [INFO] Starting GlazeWM and Zebar...
     if exist %GLAZE_EXE% (
         start "" %GLAZE_EXE%
     ) else (
