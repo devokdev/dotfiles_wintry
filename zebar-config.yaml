@@ -1,4 +1,18 @@
-# Zebar configuration matching Waybar rice
+# Zebar Configuration
+providers:
+  cpu:
+    type: "cpu"
+    refresh_interval: 2000
+  memory:
+    type: "memory"
+    refresh_interval: 2000
+  audio:
+    type: "audio"
+    refresh_interval: 1000
+  date:
+    type: "date"
+    formatting: "HH:mm"
+
 window:
   width: "100%"
   height: "36px"
