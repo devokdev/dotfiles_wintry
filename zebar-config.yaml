@@ -1,0 +1,11 @@
+# Zebar configuration matching Waybar rice
+window:
+  width: "100%"
+  height: "36px"
+  position: "top"
+  shown_in_taskbar: false
+  z_order: "top"
+  transparent: true
+  resizable: false
+
+html_path: "./zebar-waybar.html"

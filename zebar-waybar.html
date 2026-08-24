@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/zebar@latest/dist/index.umd.js"></script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "JetBrainsMono Nerd Font", "Segoe UI", monospace;
+        font-size: 11.5px;
+        user-select: none;
+      }
+
+      body {
+        background: transparent;
+        color: #ffffff;
+        overflow: hidden;
+      }
+
+      .bar {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        height: 32px;
+        padding: 2px 10px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        background-color: rgba(20, 20, 20, 0.65);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 4px 14px;
+        gap: 12px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+
+      .modules-left {
+        justify-self: start;
+      }
+
+      .modules-center {
+        justify-self: center;
+      }
+
+      .modules-right {
+        justify-self: end;
+      }
+
+      .item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 500;
+        transition: all 0.15s ease;
+      }
+
+      .item:hover {
+        color: #7aa2f7;
+      }
+
+      .clock {
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        font-size: 12.5px;
+      }
+
+      .power-btn {
+        cursor: pointer;
+        font-size: 13px;
+        color: #f7768e;
+      }
+
+      .power-btn:hover {
+        transform: scale(1.15);
+      }
+
+      .icon {
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const providers = zebar.createProviderGroup({
+        cpu: { type: 'cpu', refreshInterval: 2000 },
+        memory: { type: 'memory', refreshInterval: 2000 },
+        audio: { type: 'audio', refreshInterval: 1000 },
+        date: { type: 'date', formatting: 'HH:mm' },
+        glazewm: { type: 'glazewm' },
+      });
+
+      function App() {
+        const [output, setOutput] = React.useState(providers.outputMap);
+
+        React.useEffect(() => {
+          providers.onOutput(() => setOutput(providers.outputMap));
+        }, []);
+
+        const cpuUsage = output.cpu ? Math.round(output.cpu.usage) : 0;
+        const memUsage = output.memory ? Math.round(output.memory.usage) : 0;
+        const volume = output.audio?.defaultPlaybackDevice?.volume ?? 0;
+        const isMuted = output.audio?.defaultPlaybackDevice?.isMuted ?? false;
+        const time = output.date?.formatted ?? '--:--';
+
+        return (
+          <div className="bar">
+            {/* Left Pill */}
+            <div className="pill modules-left">
+              <div className="item">
+                <span className="icon"></span>
+                <span>CPU {cpuUsage}%</span>
+              </div>
+              <div className="item">
+                <span className="icon">󰍛</span>
+                <span>RAM {memUsage}%</span>
+              </div>
+            </div>
+
+            {/* Center Pill */}
+            <div className="pill modules-center">
+              <div className="clock">{time}</div>
+            </div>
+
+            {/* Right Pill */}
+            <div className="pill modules-right">
+              <div className="item">
+                <span className="icon">{isMuted ? '󰝟' : ''}</span>
+                <span>{isMuted ? 'Muted' : `${volume}%`}</span>
+              </div>
+              <div 
+                className="power-btn" 
+                title="Lock / Sleep"
+                onClick={() => output.glazewm?.runCommand('shell-exec rundll32.exe user32.dll,LockWorkStation')}
+              >
+                ⏻
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+  </body>
+</html>

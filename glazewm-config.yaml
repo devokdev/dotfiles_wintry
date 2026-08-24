@@ -1,0 +1,134 @@
+# GlazeWM configuration matching 43PR dotfiles setup
+general:
+  focus_follows_cursor: false
+  cursor_follows_focus: true
+
+gaps:
+  inner_gap: "8px"
+  outer_gap: "8px"
+
+window_rules:
+  - command: "set-floating"
+    match_process_name: "Taskmgr|Flow.Launcher|calc|Volume Control|wlogout"
+
+keybindings:
+  # --- Launchers & Apps ---
+  # Alt + T : Open Terminal
+  - command: "shell-exec wt.exe"
+    binding: "alt+t"
+
+  # Alt + E : File Explorer
+  - command: "shell-exec explorer.exe"
+    binding: "alt+e"
+
+  # Alt + B : Browser (default browser)
+  - command: "shell-exec explorer.exe https://"
+    binding: "alt+b"
+
+  # --- Window Management (Hyprland matched) ---
+  # Alt + Q : Close active window
+  - command: "close"
+    binding: "alt+q"
+
+  # Alt + F : Toggle fullscreen
+  - command: "toggle-fullscreen"
+    binding: "alt+f"
+
+  # Alt + Space : Toggle floating mode
+  - command: "toggle-floating"
+    binding: "alt+space"
+
+  # Alt + Shift + Space : Toggle tiling mode / pause
+  - command: "toggle-tiling"
+    binding: "alt+shift+space"
+
+  # --- Focus Navigation (Vim keys H/J/K/L + Arrow keys) ---
+  - command: "focus left"
+    binding: "alt+h"
+  - command: "focus down"
+    binding: "alt+j"
+  - command: "focus up"
+    binding: "alt+k"
+  - command: "focus right"
+    binding: "alt+l"
+
+  - command: "focus left"
+    binding: "alt+left"
+  - command: "focus down"
+    binding: "alt+down"
+  - command: "focus up"
+    binding: "alt+up"
+  - command: "focus right"
+    binding: "alt+right"
+
+  # --- Move Windows (Shift + H/J/K/L) ---
+  - command: "move left"
+    binding: "alt+shift+h"
+  - command: "move down"
+    binding: "alt+shift+j"
+  - command: "move up"
+    binding: "alt+shift+k"
+  - command: "move right"
+    binding: "alt+shift+l"
+
+  # --- Resize Window Sizes (Ctrl + Alt + H/J/K/L) ---
+  - command: "resize width -40px"
+    binding: "alt+ctrl+h"
+  - command: "resize width +40px"
+    binding: "alt+ctrl+l"
+  - command: "resize height -40px"
+    binding: "alt+ctrl+k"
+  - command: "resize height +40px"
+    binding: "alt+ctrl+j"
+
+  # --- Workspaces (Alt + 1-9) ---
+  - command: "focus workspace 1"
+    binding: "alt+1"
+  - command: "focus workspace 2"
+    binding: "alt+2"
+  - command: "focus workspace 3"
+    binding: "alt+3"
+  - command: "focus workspace 4"
+    binding: "alt+4"
+  - command: "focus workspace 5"
+    binding: "alt+5"
+  - command: "focus workspace 6"
+    binding: "alt+6"
+  - command: "focus workspace 7"
+    binding: "alt+7"
+  - command: "focus workspace 8"
+    binding: "alt+8"
+  - command: "focus workspace 9"
+    binding: "alt+9"
+
+  # --- Move to Workspace (Alt + Shift + 1-9) ---
+  - command: "move to workspace 1"
+    binding: "alt+shift+1"
+  - command: "move to workspace 2"
+    binding: "alt+shift+2"
+  - command: "move to workspace 3"
+    binding: "alt+shift+3"
+  - command: "move to workspace 4"
+    binding: "alt+shift+4"
+  - command: "move to workspace 5"
+    binding: "alt+shift+5"
+  - command: "move to workspace 6"
+    binding: "alt+shift+6"
+  - command: "move to workspace 7"
+    binding: "alt+shift+7"
+  - command: "move to workspace 8"
+    binding: "alt+shift+8"
+  - command: "move to workspace 9"
+    binding: "alt+shift+9"
+
+  # --- GlazeWM Controls & Toggles ---
+  - command: "reload-config"
+    binding: "alt+shift+r"
+
+  # Pause / resume tiling at any time (Easy switch)
+  - command: "toggle-tiling"
+    binding: "alt+shift+p"
+
+  # Exit GlazeWM completely
+  - command: "exit-wm"
+    binding: "alt+shift+e"
